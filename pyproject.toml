@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openenv-stormgrid-supervisor"
+version = "2.0.0"
+description = "StormGrid Supervisor V2 - power-grid storm restoration with sensor diagnosis, NL dispatch, stakeholders, load physics, and incident reporting"
+requires-python = ">=3.10"
+dependencies = [
+    "openenv-core[core]>=0.2.1",
+    "openai>=1.0.0",
+]
+
+[project.scripts]
+server = "stormgrid_supervisor.server.app:main"
+
+[tool.setuptools]
+include-package-data = true
+packages = [
+    "stormgrid_supervisor",
+    "stormgrid_supervisor.server",
+    "stormgrid_supervisor.stormgrid",
+]
+
+[tool.setuptools.package-dir]
+"stormgrid_supervisor" = "."
+"stormgrid_supervisor.server" = "server"
+"stormgrid_supervisor.stormgrid" = "stormgrid"
